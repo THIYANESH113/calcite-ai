@@ -10,10 +10,11 @@ An 11-billion-parameter coding model that runs entirely inside [Ollama](https://
 Six byte-verified GGUF quants, one pasted install line, and no account, token,
 telemetry or cloud inference.
 
-[**Website**](https://calcite-ai.site) · [Docs](https://calcite-ai.site/docs.html) · [Download](https://calcite-ai.site/download.html) · [Model card](https://calcite-ai.site/models.html) · [Changelog](https://calcite-ai.site/changelog.html)
+[**Website**](https://calcite-ai.site) · [Docs](https://calcite-ai.site/docs.html) · [Download](https://calcite-ai.site/download.html) · [Model card](https://huggingface.co/thiyanesh11/calcite-11b) · [Changelog](https://calcite-ai.site/changelog.html)
 
 <p>
   <a href="https://calcite-ai.site"><img alt="Website" src="https://img.shields.io/badge/website-calcite--ai.site-0d9488?style=flat-square"></a>
+  <a href="https://huggingface.co/thiyanesh11/calcite-11b"><img alt="Hugging Face" src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-calcite--11b-ffd21e?style=flat-square"></a>
   <a href="https://github.com/THIYANESH113/calcite-ai/releases"><img alt="Release" src="https://img.shields.io/github/v/release/THIYANESH113/calcite-ai?style=flat-square&color=0d9488"></a>
   <a href="https://github.com/THIYANESH113/calcite-ai/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/THIYANESH113/calcite-ai?style=flat-square&color=0d9488"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20Apache--2.0-blue?style=flat-square">
@@ -294,6 +295,6 @@ Built by **Thiyanesh.N** and the **ESF Interactive** team.
 
 <div align="center">
 
-**[Website](https://calcite-ai.site)** · **[Docs](https://calcite-ai.site/docs.html)** · **[Download](https://calcite-ai.site/download.html)**
+**[Website](https://calcite-ai.site)** · **[Docs](https://calcite-ai.site/docs.html)** · **[Download](https://calcite-ai.site/download.html)** · **[Hugging Face](https://huggingface.co/thiyanesh11/calcite-11b)**
 
 </div>
