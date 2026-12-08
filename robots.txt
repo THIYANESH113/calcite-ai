@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://calcite-ai.site/sitemap.xml

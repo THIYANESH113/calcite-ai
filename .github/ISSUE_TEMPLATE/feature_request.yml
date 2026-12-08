@@ -1,0 +1,38 @@
+name: Feature request
+description: Suggest a doc, platform or installer improvement.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Calcite is deliberately small. Proposals that add a hosted service,
+        account, telemetry or bundled runtime will be declined.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the user and the situation, not just the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should happen, and where?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing flags, docs or workflows you tried.
+  - type: checkboxes
+    id: promises
+    attributes:
+      label: Confirm
+      options:
+        - label: This does not require telemetry, an account or a client-side network call.
+          required: true
+        - label: This does not require bundling model weights in the repository.
+          required: true

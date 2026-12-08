@@ -1,0 +1,17 @@
+# Normalise every text file to LF so installer SHA-256 values stay stable
+# across Windows, macOS and Linux checkouts.
+* text=auto eol=lf
+
+# Never touch binary assets.
+*.png binary
+*.jpg binary
+*.ico binary
+*.gguf binary
+*.woff binary
+*.woff2 binary
+
+# Installers are verified by hash; force LF on checkout.
+install/** text eol=lf
+
+# Documentation renders better without hard wrapping.
+*.md text eol=lf

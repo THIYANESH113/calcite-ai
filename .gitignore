@@ -1,0 +1,19 @@
+# Local scratch
+.DS_Store
+Thumbs.db
+*.log
+_site/
+
+# Never commit model weights, keys or environment files.
+*.gguf
+*.safetensors
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+
+# Editor state
+.vscode/
+.idea/

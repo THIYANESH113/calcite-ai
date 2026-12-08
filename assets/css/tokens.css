@@ -1,0 +1,174 @@
+/* Calcite — Mineral Editorial design tokens. No raw hex in components. */
+
+:root {
+  color-scheme: light;
+
+  /* Ink */
+  --ink-950: #0F0F0E;
+  --ink-900: #141413;
+  --ink-800: #1C1B1A;
+  --ink-700: #2A2825;
+  --ink-600: #3B3833;
+  --ink-500: #57534B;
+  --ink-400: #6F6A60;
+  --ink-300: #8A8478;
+  --ink-200: #A8A296;
+  --ink-100: #C7C1B4;
+  --ink-050: #DCD4C4;
+
+  /* Paper */
+  --paper-000: #FFFDF8;
+  --paper-050: #FAF6EE;
+  --paper-100: #F3EDE1;
+  --paper-200: #E7DFCF;
+  --paper-300: #D8CFBB;
+  --paper-400: #C9BFA8;
+
+  /* Calcite amber */
+  --amber-050: #FDF3E7;
+  --amber-100: #FAE3CB;
+  --amber-200: #F4C391;
+  --amber-300: #EFA158;
+  --amber-400: #EC8534;
+  --amber-500: #E9621A;
+  --amber-600: #C74E12;
+  --amber-700: #A03E0E;
+  --amber-800: #7C310B;
+  --amber-900: #5C2508;
+
+  /* Iceland teal */
+  --teal-400: #16A39B;
+  --teal-500: #128986;
+  --teal-600: #0F6E6B;
+  --teal-700: #0B5654;
+
+  /* Status */
+  --success-500: #1F7A3D;
+  --success-bg: #EAF4EC;
+  --success-border: #CBE3D2;
+  --warn-500: #B45309;
+  --warn-bg: #FDF3E3;
+  --warn-border: #EFD9B8;
+  --danger-500: #B3261E;
+  --danger-bg: #FBEAE8;
+  --danger-border: #F2C9C4;
+  --info-500: #1D4ED8;
+  --info-bg: #EAF0FB;
+  --info-border: #C7D6F2;
+
+  /* Quant ramp */
+  --q2: #A8A296;
+  --q3: #C9B458;
+  --q4: #D99A2B;
+  --q5: #E8862B;
+  --q6: #E9621A;
+  --q8: #C2410C;
+
+  /* Terminal */
+  --term-bg: #141413;
+  --term-panel: #1C1B1A;
+  --term-border: #34312B;
+  --term-text: #E8E4DB;
+  --term-dim: #8A8478;
+  --term-prompt: #E9621A;
+  --term-ok: #7EB77F;
+  --term-err: #E5735F;
+  --term-cursor: #E9621A;
+
+  /* Chart */
+  --chart-axis: #C7C1B4;
+  --chart-grid: #DCD4C4;
+  --chart-ink: #141413;
+  --chart-accent: #E9621A;
+  --chart-secondary: #128986;
+
+  /* Semantic — light */
+  --color-canvas: var(--paper-050);
+  --color-surface: var(--paper-000);
+  --color-surface-2: var(--paper-100);
+  --color-inverse: var(--ink-900);
+  --color-hairline: var(--ink-050);
+  --color-hairline-strong: var(--ink-100);
+  --color-hairline-subtle: rgba(20, 20, 19, 0.08);
+  --color-text-primary: var(--ink-900);
+  --color-text-secondary: var(--ink-500);
+  --color-text-tertiary: var(--ink-400);
+  --color-text-inverse: var(--paper-000);
+  --color-accent: var(--amber-600);
+  --color-accent-text: var(--amber-700);
+  --color-accent-hover: var(--amber-700);
+  --color-accent-subtle: #FBEADD;
+  --color-accent-on-subtle: var(--amber-800);
+  --color-focus-ring: var(--amber-500);
+  --color-link: var(--teal-600);
+  --color-link-hover: var(--teal-700);
+  --color-overlay: rgba(20, 20, 19, 0.40);
+  --logo-filter: brightness(0.6);
+
+  /* Space */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+
+  /* Radius */
+  --radius-0: 0;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  /* Elevation — overlays only */
+  --effect-E1: 0 2px 8px rgba(20, 20, 19, 0.12);
+  --effect-E2: 0 12px 32px rgba(20, 20, 19, 0.24);
+
+  /* Grid */
+  --content-cap: 1200px;
+  --gutter: 24px;
+  --margin: 96px;
+
+  --duration-micro: 120ms;
+  --duration-standard: 160ms;
+  --duration-emphasis: 200ms;
+  --ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #121210;
+  --color-surface: #1A1917;
+  --color-surface-2: #211F1C;
+  --color-inverse: #EFEAE0;
+  --color-hairline: #34312B;
+  --color-hairline-strong: #46423A;
+  --color-hairline-subtle: rgba(239, 234, 224, 0.08);
+  --color-text-primary: #EFEAE0;
+  --color-text-secondary: #A8A296;
+  --color-text-tertiary: #6F6A60;
+  --color-text-inverse: #121210;
+  --color-accent: #F07A2E;
+  --color-accent-text: #F58B4A;
+  --color-accent-hover: #F58B4A;
+  --color-accent-subtle: rgba(240, 122, 46, 0.14);
+  --color-accent-on-subtle: #F4A976;
+  --color-focus-ring: #F07A2E;
+  --color-link: #4FB3AC;
+  --color-link-hover: #78C9C3;
+  --logo-filter: none;
+}

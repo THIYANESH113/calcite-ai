@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use Calcite 11B in your work, please cite it as below."
+title: "Calcite 11B"
+abstract: >-
+  Calcite is an 11-billion-parameter local coding model distributed as six
+  byte-verified GGUF quantizations for Ollama. It is installed with one pasted
+  line, runs without an account or telemetry, and never initiates a cloud call.
+authors:
+  - family-names: "N"
+    given-names: "Thiyanesh"
+    affiliation: "ESF Interactive"
+version: "3.0.0"
+date-released: "2026-12-05"
+license: "MIT"
+license-url: "https://github.com/THIYANESH113/calcite-ai/blob/main/LICENSE"
+url: "https://calcite-ai.site"
+repository-code: "https://github.com/THIYANESH113/calcite-ai"
+keywords:
+  - local-first
+  - ollama
+  - gguf
+  - quantization
+  - coding-assistant
+  - privacy
+  - offline
+  - mistral

@@ -1,0 +1,65 @@
+name: Bug report
+description: A broken install line, checksum mismatch, wrong byte count or page problem.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please do not include secrets, tokens or private paths.
+        Security issues belong in email, not here — see SECURITY.md.
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: Operating system and version.
+      placeholder: Windows 11 24H2 / macOS 15.2 / Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: ollama
+    attributes:
+      label: Ollama version
+      description: Output of `ollama --version`.
+      placeholder: ollama version 0.40.0
+    validations:
+      required: true
+  - type: dropdown
+    id: quant
+    attributes:
+      label: Quant
+      options:
+        - calcite:q2
+        - calcite:q3
+        - calcite:q4
+        - calcite:q5
+        - calcite:q6
+        - calcite:q8
+        - Not quant-specific
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command
+      description: The line you pasted, unchanged.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: The complete output, including the error.
+      render: shell
+    validations:
+      required: true
+  - type: checkboxes
+    id: promises
+    attributes:
+      label: Confirm
+      options:
+        - label: I did not include a token, key or private path in this report.
+          required: true
+        - label: This is not a security vulnerability (those go to email).
+          required: true

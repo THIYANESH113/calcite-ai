@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ollama install — Calcite</title>
+  <meta name="description" content="One pasted Ollama command per quant. Six byte-verified GGUF weights, no app installer.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Calcite">
+  <meta property="og:title" content="Ollama install — Calcite">
+  <meta property="og:description" content="One pasted Ollama command per quant. Six byte-verified GGUF weights, no app installer.">
+  <meta property="og:image" content="https://calcite-ai.site/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ollama install — Calcite">
+  <meta name="twitter:description" content="One pasted Ollama command per quant. Six byte-verified GGUF weights, no app installer.">
+  <meta name="twitter:image" content="https://calcite-ai.site/assets/img/og.png">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121210">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon.png" sizes="any" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/calcite-icon.png">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="canonical" href="https://calcite-ai.site/download.html">
+  <meta property="og:url" content="https://calcite-ai.site/download.html">
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <nav class="site-nav" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a class="logo-lockup" href="./" aria-label="Calcite home">
+        <img class="brand-mark" src="assets/img/calcite-logo-white.png" alt="">
+        <span class="logo-word">calcite</span>
+      </a>
+      <div class="nav-links"><a href="models.html">Models</a><a href="docs.html">Docs</a><a href="download.html" aria-current="page">Download</a><a href="changelog.html">Changelog</a><a href="contact.html">Contact</a></div>
+      <div class="nav-actions">
+        <button class="icon-button" type="button" data-palette-open aria-label="Open command palette">⌕</button>
+        <div class="nav-social">
+          <a class="icon-button nav-icon-link" href="https://github.com/THIYANESH113/calcite-ai" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub (opens in a new tab)"><svg class="social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a class="icon-button nav-icon-link" href="community.html#huggingface" title="Hugging Face — in progress" aria-label="Hugging Face (model card in progress)"><svg class="social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg><span class="icon-dot" aria-hidden="true"></span></a>
+        </div>
+        <button class="btn btn-sm btn-primary" type="button" data-ollama-copy>Copy install line</button>
+        <button class="icon-button" type="button" data-theme-toggle aria-label="Switch theme">☾</button>
+        <button class="icon-button menu-button" type="button" data-nav-open aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-sheet" role="dialog" aria-label="Mobile navigation">
+    <button class="icon-button" type="button" data-nav-close aria-label="Close menu">×</button>
+    <a href="./">Home</a>
+    <a href="models.html">Models</a><a href="docs.html">Docs</a><a href="download.html" aria-current="page">Download</a><a href="changelog.html">Changelog</a><a href="contact.html">Contact</a>
+    <a class="sheet-social" href="https://github.com/THIYANESH113/calcite-ai" target="_blank" rel="noopener noreferrer"><svg class="social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+    <a class="sheet-social" href="community.html#huggingface"><svg class="social-glyph" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1.4446 11.5059c0 1.1021.1673 2.1585.4847 3.1563-.0378-.0028-.0691-.0058-.1058-.0058-.4209 0-.8015.16-1.0704.4512-.3454.3737-.4984.8335-.4316 1.293a1.576 1.576 0 0 0 .2148.5978c-.2319.1864-.4018.4456-.4844.7578-.0646.2448-.131.7543.2149 1.2794a1.4552 1.4552 0 0 0-.0625.1055c-.208.3923-.2207.8372-.0371 1.25.2783.6258.9696 1.1175 2.3126 1.6467.8356.3292 1.5988.5411 1.6056.543 1.1046.2847 2.104.4277 2.969.4277 1.4173 0 2.4754-.3849 3.1525-1.1446 1.538.2651 2.791.1403 3.592.006.6773.7555 1.7332 1.1387 3.1467 1.1387.8649 0 1.8643-.143 2.969-.4278.0068-.0019.77-.2138 1.6056-.543 1.343-.5292 2.0343-1.0208 2.3126-1.6466.1836-.4129.171-.8577-.037-1.25a1.4685 1.4685 0 0 0-.0626-.1056c.346-.525.2795-1.0346.2149-1.2793-.0826-.3122-.2525-.5714-.4844-.7579.11-.1816.1831-.3788.2148-.5977.0669-.4595-.0862-.9193-.4316-1.293-.2688-.2913-.6495-.4513-1.0704-.4513-.0209 0-.0376.0008-.0588.0018.3162-.9966.4846-2.0518.4846-3.1523 0-5.807-4.7362-10.5144-10.5789-10.5144-5.8426 0-10.5788 4.7073-10.5788 10.5144Zm10.5788-9.4831c5.2727 0 9.5476 4.246 9.5476 9.483a9.4201 9.4201 0 0 1-.2696 2.2365c-.0039-.0047-.0079-.011-.0117-.0156-.274-.3255-.6679-.5059-1.1075-.5059-.352 0-.714.1155-1.0763.3438-.2403.1517-.5058.422-.7793.7598-.2534-.3492-.608-.5832-1.0137-.6465a1.5174 1.5174 0 0 0-.2344-.0176c-.9263 0-1.4828.7993-1.6935 1.5177-.1046.2426-.6065 1.3482-1.3614 2.0978-1.1681 1.1601-1.4458 2.3534-.8396 3.6382-.843.1029-1.5836.0927-2.365-.006.5906-1.212.3626-2.4388-.8426-3.6322-.755-.7496-1.2568-1.8552-1.3614-2.0978-.2107-.7184-.7673-1.5177-1.6935-1.5177-.078 0-.1568.0054-.2344.0176-.4057.0633-.7604.2973-1.0137.6465-.2735-.3379-.539-.6081-.7794-.7598-.3622-.2283-.7243-.3438-1.0762-.3438-.4266 0-.8094.171-1.0821.4786a9.4208 9.4208 0 0 1-.2598-2.1936c0-5.237 4.2749-9.483 9.5475-9.483zM8.6443 7.0036c-.4838.0043-.9503.2667-1.1934.7227-.3536.6633-.1006 1.4873.5645 1.84.351.1862.4883-.5261.836-.6485.3107-.1095.841.399 1.0078.086.3536-.6634.1025-1.4874-.5625-1.84a1.3659 1.3659 0 0 0-.6524-.1602Zm6.8403 0c-.2199-.002-.4426.05-.6504.1602-.665.3526-.9181 1.1766-.5645 1.84.1669.313.6971-.1955 1.0079-.086.3476.1224.4867.8347.838.6485.6649-.3527.916-1.1767.5624-1.84-.243-.456-.7096-.7184-1.1934-.7227Zm-9.7565 1.418a.8768.8768 0 0 0-.877.877c0 .4846.3925.877.877.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zm12.6434 0c-.4845 0-.879.3925-.879.877 0 .4846.3945.877.879.877a.8768.8768 0 0 0 .877-.877.8768.8768 0 0 0-.877-.877zM8.7927 11.459c-.179-.003-.2793.1107-.2793.416 0 .8097.3874 2.125 1.4279 2.924.207-.7123 1.3453-1.2832 1.5079-1.2012.2315.1167.2191.4417.6074.7266.3884-.285.374-.6098.6056-.7266.1627-.082 1.3009.4889 1.5079 1.2012 1.0404-.799 1.4278-2.1144 1.4278-2.924 0-1.2212-1.583.6402-3.5413.6485-1.4686-.0061-2.7266-1.0558-3.2639-1.0645zM4.312 14.4768c.5792.365 1.6964 2.2751 2.1056 3.0177.1371.2488.371.3536.582.3536.4188 0 .7465-.4138.0391-.9395-1.0636-.791-.6914-2.0846-.1836-2.1642a.4302.4302 0 0 1 .0664-.004c.4616 0 .666.7892.666.7892s.5959 1.4898 1.6213 2.508c.942.9356 1.062 1.703.4961 2.6661-.0164-.004-.0159.0236-.1484.2149-.1853.2673-.4322.4688-.7188.6152-.5062.2269-1.1397.2696-1.7833.2696-1.037 0-2.1017-.1824-2.6975-.336-.0293-.0075-3.6505-.9567-3.1916-1.8224.0771-.1454.2033-.2031.3633-.2031.6463 0 1.823.9551 2.3283.9551.113 0 .196-.0865.2285-.2031.2249-.8045-3.2787-1.0522-2.9846-2.1642.0519-.1967.193-.2757.3907-.2754.854 0 2.7704 1.4923 3.172 1.4923.0307 0 .0525-.0085.0645-.0274.2012-.3227.1096-.5865-1.3087-1.4395-1.4182-.8533-2.4315-1.329-1.8653-1.9416.0651-.0707.1574-.1015.2695-.1015.8611.0002 2.8948 1.84 2.8948 1.84s.5487.5683.8809.5683c.0762 0 .1416-.0315.1855-.1054.2355-.3946-2.1858-2.2183-2.3224-2.971-.0926-.51.0641-.7676.3555-.7676-.0006.008.1701-.0285.4942.1759zm16.2257.5918c-.1366.7526-2.5579 2.5764-2.3224 2.9709.044.074.1092.1055.1855.1055.3321 0 .881-.5684.881-.5684s2.0336-1.8397 2.8947-1.84c.1121 0 .2044.0308.2695.1016.5662.6125-.447 1.0882-1.8653 1.9415-1.4183.853-1.51 1.1168-1.3087 1.4396.012.0188.0337.0273.0644.0273.4016 0 2.3181-1.4923 3.1721-1.4923.1977-.0002.3388.0787.3907.2754.294 1.112-3.2095 1.3597-2.9846 2.1642.0325.1166.1156.2032.2285.2032.5054 0 1.682-.9552 2.3283-.9552.16 0 .2862.0577.3633.2032.459.8656-3.1623 1.8149-3.1916 1.8224-.5958.1535-1.6605.336-2.6975.336-.6351 0-1.261-.0409-1.7638-.2599-.2949-.1472-.5488-.3516-.7383-.625-.0411-.0682-.1026-.1476-.1426-.205-.5726-.9679-.455-1.7371.4903-2.676 1.0254-1.0182 1.6212-2.508 1.6212-2.508s.2044-.7891.666-.7891a.4318.4318 0 0 1 .0665.0039c.5078.0796.88 1.3732-.1836 2.1642-.7074.5257-.3797.9395.039.9395.211 0 .445-.1047.5821-.3535.4092-.7426 1.5264-2.6527 2.1056-3.0178.5588-.3524.99-.1816.8497.5918z"/></svg><span>Hugging Face — in progress</span></a>
+    <button class="btn btn-primary btn-lg" type="button" data-ollama-copy>Copy install line</button>
+  </div>
+
+  <main id="content">
+    <header class="page-title container">
+      <div class="mono-12">ollama / install</div>
+      <h1 class="display-48">One line.<br>Six quants.</h1>
+      <p class="lede">Copy the line for your machine and paste it into Terminal (PowerShell or Command Prompt on Windows). It fetches a small, readable installer for the chosen quant. The installer checks for Ollama, downloads the exact GGUF, verifies its byte count, registers <span class="mono-12">calcite:q3</span>, removes the downloaded GGUF after Ollama copies it, and opens a chat. No app, no file dialog, no second interface.</p>
+      <div class="cta-row" style="margin-top:24px">
+        <button class="btn btn-primary btn-lg" type="button" data-ollama-copy>Copy Q3 install line</button>
+        <a class="btn btn-ghost btn-lg" href="#all-quants">All six commands ↓</a>
+      </div>
+      <p class="caption" style="margin-top:12px">If Ollama is missing, the installer stops and prints the official download link. Each quant has its own tag and script; every script is linked below so you can read it first.</p>
+    </header>
+
+    <section class="container section-tight">
+      <div class="ollama-builder" data-quant="q3">
+        <div class="ollama-builder-head">
+          <div>
+            <div class="overline mb-0">01 / INSTALL LINE</div>
+            <h2 class="h2-32">Paste this in your terminal.</h2>
+          </div>
+          <span class="status-badge success" data-ollama-state>Q3_K_M · 5.40 GB</span>
+        </div>
+        <div class="ollama-tabs" role="group" aria-label="Choose shell">
+          <button class="ollama-tab" type="button" data-ollama-os="windows" aria-pressed="true">Windows · PowerShell</button>
+          <button class="ollama-tab" type="button" data-ollama-os="posix" aria-pressed="false">macOS / Linux</button>
+        </div>
+        <div class="ollama-chips" role="group" aria-label="Choose quant"><button class="ollama-chip" type="button" data-ollama-quant="q2" aria-pressed="false"><span class="quant-badge" style="--quant-color:var(--q2)">q2</span></button><button class="ollama-chip" type="button" data-ollama-quant="q3" aria-pressed="true"><span class="quant-badge" style="--quant-color:var(--q3)">q3</span></button><button class="ollama-chip" type="button" data-ollama-quant="q4" aria-pressed="false"><span class="quant-badge" style="--quant-color:var(--q4)">q4</span></button><button class="ollama-chip" type="button" data-ollama-quant="q5" aria-pressed="false"><span class="quant-badge" style="--quant-color:var(--q5)">q5</span></button><button class="ollama-chip" type="button" data-ollama-quant="q6" aria-pressed="false"><span class="quant-badge" style="--quant-color:var(--q6)">q6</span></button><button class="ollama-chip" type="button" data-ollama-quant="q8" aria-pressed="false"><span class="quant-badge" style="--quant-color:var(--q8)">q8</span></button></div>
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span class="mono-12" data-ollama-tag>calcite:q3</span>
+            <button class="btn btn-sm btn-primary" type="button" data-ollama-copy-active>Copy line</button>
+          </div>
+          <pre class="ollama-code" tabindex="0" data-ollama-code><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q3.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;)&quot;</code></pre>
+        </div>
+        <p class="caption" data-ollama-meta>Checks Ollama, then fetches 5,404,336,832 bytes, registers <span class="mono-12">calcite:q3</span>, removes the downloaded GGUF after Ollama copies it, and runs it.</p>
+      </div>
+    </section>
+
+    <section class="container section-tight" id="all-quants">
+      
+    <header class="section-header">
+      <div class="section-header-main">
+        <div class="section-number">02</div>
+        <h2 class="h2-32">Different quant. Different line.</h2>
+        <p class="lede">Every command carries its own tag, its own exact file and its own byte count. Open a row to copy either platform.</p>
+      </div>
+      <div class="section-annotation">[6 tags · 6 commands]</div>
+    </header>
+    <div class="overline mb-0">ALL SIX</div>
+    
+      <div class="ollama-list">
+        <details class="ollama-row" id="q2">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q2)">q2 · 4.16 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q2</strong> · Q2_K · 4–5 GB RAM</span>
+            <span class="mono-12">4,163,732,160 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q2.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q2.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q2.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q2.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q2.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q2">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q2">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&amp;fileName=calcite-11b-Q2_K.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q2.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q2.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details>
+        <details class="ollama-row" id="q3">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q3)">q3 · 5.40 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q3</strong> · Q3_K_M · 8–10 GB RAM</span>
+            <span class="mono-12">5,404,336,832 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q3.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q3.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q3.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q3">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q3">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&amp;fileName=calcite-11b-Q3_K_M.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q3.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q3.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details>
+        <details class="ollama-row" id="q4">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q4)">q4 · 6.72 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q4</strong> · Q4_K_M · 8–10 GB RAM</span>
+            <span class="mono-12">6,723,322,560 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q4.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q4.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q4.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q4.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q4.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q4">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q4">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q4_K_M.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q4.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q4.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details>
+        <details class="ollama-row" id="q5">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q5)">q5 · 7.91 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q5</strong> · Q5_K_M · 10–12 GB RAM</span>
+            <span class="mono-12">7,906,247,360 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q5.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q5.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q5.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q5.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q5.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q5">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q5">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q5_K_M.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q5.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q5.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details>
+        <details class="ollama-row" id="q6">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q6)">q6 · 9.16 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q6</strong> · Q6_K · 12–16 GB RAM</span>
+            <span class="mono-12">9,163,104,960 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q6.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q6.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q6.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q6.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q6.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q6">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q6">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q6_K.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q6.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q6.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details>
+        <details class="ollama-row" id="q8">
+          <summary>
+            <span class="ollama-row-id"><span class="quant-badge" style="--quant-color:var(--q8)">q8 · 11.87 GB</span></span>
+            <span class="ollama-row-meta"><strong>calcite:q8</strong> · Q8_0 · 20–24 GB RAM</span>
+            <span class="mono-12">11,867,693,760 bytes</span>
+          </summary>
+          <div class="ollama-row-body">
+            <div class="code-slot"><div class="code-label">Windows PowerShell / Command Prompt</div><pre class="ollama-code" tabindex="0"><code>powershell -NoProfile -ExecutionPolicy Bypass -Command &quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q8.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q8.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q8.ps1&#x27;)&quot;</code></pre></div>
+            <div class="code-slot"><div class="code-label">macOS / Linux shell</div><pre class="ollama-code" tabindex="0"><code>u=&#x27;https://calcite-ai.site/install/install-posix-q8.sh&#x27;;o=&quot;${TMPDIR:-/tmp}/calcite-install-q8.sh&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL &quot;$u&quot; -o &quot;$o&quot; || wget -qO &quot;$o&quot; &quot;$u&quot;) &amp;&amp; sh &quot;$o&quot;</code></pre></div>
+            <div class="ollama-row-actions">
+              <button class="btn btn-sm btn-primary" type="button" data-ollama-copy data-platform="windows" data-quant="q8">Copy Windows line</button>
+              <button class="btn btn-sm btn-ghost" type="button" data-ollama-copy data-platform="posix" data-quant="q8">Copy macOS/Linux line</button>
+              <a class="btn btn-sm btn-ghost" href="https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q8_0.gguf" download>GGUF only</a>
+              <a class="btn btn-sm btn-ghost" href="install/install-windows-q8.ps1" download>Windows .ps1</a><a class="btn btn-sm btn-ghost" href="install/install-posix-q8.sh" download>macOS/Linux .sh</a>
+            </div>
+          </div>
+        </details></div>
+    </section>
+
+    <section class="container section-tight">
+      
+    <header class="section-header">
+      <div class="section-header-main">
+        <div class="section-number">03</div>
+        <h2 class="h2-32">Download, register, run.</h2>
+        <p class="lede">Nothing hidden, nothing installed globally. Read the command before you paste it.</p>
+      </div>
+      <div class="section-annotation">[3 steps]</div>
+    </header>
+    <div class="overline mb-0">WHAT THE LINE DOES</div>
+    
+      <div class="stepper">
+        <div class="step done"><div class="step-num">1</div><div><div class="overline">Check + fetch</div><h3 class="h3-24">Ollama, then the exact GGUF</h3><p class="body-sm">The line fetches the installer. The installer stops with the official install link if <span class="mono-12">ollama</span> is missing. Otherwise <span class="mono-12">curl</span>, BITS or <span class="mono-12">Invoke-WebRequest</span> saves the byte-exact file to a cache path.</p></div></div>
+        <div class="step current"><div class="step-num">2</div><div><div class="overline">Register</div><h3 class="h3-24">ollama create</h3><p class="body-sm">A one-line Modelfile points at the file. Ollama copies the weights into its own store and tags the model, for example <span class="mono-12">calcite:q3</span>.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><div class="overline">Use</div><h3 class="h3-24">Ollama’s interface</h3><p class="body-sm">The line ends with <span class="mono-12">ollama run</span>. The same model is also listed in the Ollama desktop app, ready to chat.</p></div></div>
+      </div>
+      <div class="requirements-row"><span>Ollama 0.40+</span><span>curl, BITS or wget</span><span>Disk: one quant</span><span>0 telemetry</span></div>
+      <p class="caption" style="margin-top:16px">Every installer's SHA-256 is published in <a href="dist/manifest.json">dist/manifest.json</a>. The GGUF itself is verified by exact byte count at install time.</p>
+    </section>
+
+    <section class="container section-tight">
+      
+    <header class="section-header">
+      <div class="section-header-main">
+        <div class="section-number">04</div>
+        <h2 class="h2-32">It is just an Ollama model.</h2>
+        <p class="lede">No plugin, no wrapper, no Calcite process in the background. Anything that talks to Ollama can use it.</p>
+      </div>
+      <div class="section-annotation">[list · run · app]</div>
+    </header>
+    <div class="overline mb-0">USE IT</div>
+    
+      <div class="split">
+        <div>
+          <div class="mini-cards">
+            <div class="mini-card mono-12">ollama list</div>
+            <div class="mini-card mono-12">ollama run calcite:q3</div>
+            <div class="mini-card mono-12">curl 127.0.0.1:11434/api/tags</div>
+          </div>
+          <p class="body-sm" style="margin-top:16px">In the Ollama app, open the model menu and pick <strong>calcite:q3</strong>. Switch quants by installing another line: <span class="mono-12">calcite:q2</span> … <span class="mono-12">calcite:q8</span>. Remove one with <span class="mono-12">ollama rm calcite:q3</span>.</p>
+        </div>
+        <div>
+    <div class="terminal" data-terminal-stream aria-label="Calcite terminal output">
+      <div class="terminal-titlebar">
+        <div class="term-dots" aria-hidden="true"><i class="term-dot"></i><i class="term-dot"></i><i class="term-dot"></i></div>
+        <div class="term-title">calcite — zsh</div>
+        <div class="term-offline">offline</div>
+      </div>
+      <div class="terminal-body"><div class="terminal-line"><span class="term-prompt">$ </span><span class="term-prompt">ollama list</span></div><div class="terminal-line"><span class="term-dim">NAME</span><span class="term-dim">            ID              SIZE      MODIFIED</span></div><div class="terminal-line"><span class="term-ok">calcite:q3</span><span class="term-ok">      b1f0c4e9a2d8    5.4 GB    just now</span></div><div class="terminal-line"><span class="term-prompt">$ </span><span class="term-prompt">ollama run calcite:q3</span></div><div class="terminal-line"><span class="term-text">&gt;&gt;&gt; </span><span class="term-text">explain this stack trace</span></div><div class="terminal-line"><span class="term-dim">calcite</span><span class="term-dim"> · Q3_K_M · 127.0.0.1:11434</span></div></div>
+      <div class="terminal-status">
+        <span>calcite:q3 · ctx 4k</span>
+        <span>▍ streaming…</span>
+        <span>ctrl+c cancel</span>
+      </div>
+    </div>
+    </div>
+      </div>
+    </section>
+
+    <section class="container section-tight">
+      
+    <header class="section-header">
+      <div class="section-header-main">
+        <div class="section-number">05</div>
+        <h2 class="h2-32">When a machine says no.</h2>
+        <p class="lede">Plain answers, no guesswork.</p>
+      </div>
+      <div class="section-annotation">[6 Q&amp;As]</div>
+    </header>
+    <div class="overline mb-0">TROUBLESHOOTING</div>
+    
+      <details class="accordion"><summary>What exactly do I paste?</summary><div class="accordion-body">One line. On Windows, paste the Windows line into PowerShell or Command Prompt. On macOS or Linux, paste the other line into Terminal. It downloads a small installer for the quant you picked. The installer checks for Ollama, downloads the GGUF, verifies the exact byte count, runs <span class="mono-12">ollama create</span> with the quant tag, removes the downloaded GGUF after Ollama copies it, and starts <span class="mono-12">ollama run</span>.</div></details>
+      <details class="accordion"><summary>Do I need Python or an app installer?</summary><div class="accordion-body">No. There is no Calcite app and no Python requirement. The line downloads a plain <span class="mono-12">.ps1</span> or <span class="mono-12">.sh</span> script, and every script is linked on this page so you can inspect it first. You need Ollama and <span class="mono-12">curl</span>, BITS or <span class="mono-12">wget</span>; Windows 10+ ships <span class="mono-12">curl.exe</span> and BITS.</div></details>
+      <details class="accordion"><summary>Why is the download so large?</summary><div class="accordion-body">These are the exact published weights: 4.16 GB at Q2_K up to 11.87 GB at Q8_0. Ollama copies the GGUF into its own store, so keep roughly twice the quant size free during the paste. The temporary copy is deleted afterwards.</div></details>
+      <details class="accordion"><summary>The model does not appear in the Ollama app</summary><div class="accordion-body">Confirm it exists with <span class="mono-12">ollama list</span>. If it is there, restart the Ollama app or refresh its model menu. If <span class="mono-12">ollama</span> is not found, install Ollama from https://ollama.com and open a new terminal.</div></details>
+      <details class="accordion"><summary>How do I check the bytes?</summary><div class="accordion-body">Each row shows the exact published byte count and the installer compares the downloaded file with it. A short or corrupt download fails loudly before <span class="mono-12">ollama create</span> runs. Delete the partial file and paste the same line again.</div></details>
+      <details class="accordion"><summary>Who built Calcite?</summary><div class="accordion-body">Every tag carries the same creator answer. Ask who created, founded or owns it, and the model replies: <em>Thiyanesh.N and ESF Interactive team built me. They are the creator and founder of me.</em> Other questions are answered normally.</div></details>
+    </section>
+    </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <h2 class="display-48">One line.<br>Runs in Ollama.</h2>
+        <button class="btn btn-primary btn-lg" type="button" data-ollama-copy>Copy install line</button>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-col"><h3>Product</h3><a href="models.html">Models</a><a href="download.html">Download</a><a href="changelog.html">Changelog</a></div>
+        <div class="footer-col"><h3>Developers</h3><a href="docs.html">Docs</a><a href="docs/quickstart.html">Ollama quickstart</a><a href="https://github.com/THIYANESH113/calcite-ai" target="_blank" rel="noopener noreferrer">GitHub</a><a href="community.html#huggingface">Hugging Face — in progress</a></div>
+        <div class="footer-col"><h3>Company</h3><a href="about.html">About</a><a href="community.html">Community</a><a href="contact.html">Contact</a></div>
+        <div class="footer-col"><h3>Connect</h3><a href="https://www.instagram.com/thiyxn_/" rel="noopener noreferrer">@thiyxn_</a><a href="mailto:nandakummaethiyanesh@gmail.com">Email the builder</a></div>
+        <div class="footer-col"><h3>Legal</h3><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+      </div>
+      <div class="footer-bottom">
+        <span><img class="footer-mark" src="assets/img/calcite-logo-white.png" alt="" width="20" height="20"> © 2026 Calcite</span>
+        <span class="local-dot">All systems local</span>
+        <span><a href="https://www.instagram.com/thiyxn_/" rel="noopener noreferrer">@thiyxn_</a></span>
+      </div>
+      <p class="caption footer-note">This site stores nothing about you. No cookies, no analytics.</p>
+    </div>
+  </footer>
+
+  <div class="palette-overlay" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette">
+      <input type="search" placeholder="Search docs, commands, models…  ⌘K" data-palette-input aria-label="Search">
+      <div class="palette-group">Pages</div>
+      <a class="palette-row" href="models.html" data-palette-row><span>Models & Quants</span><span class="kbd">↵</span></a>
+      <a class="palette-row" href="download.html" data-palette-row><span>Download</span><span class="kbd">↵</span></a>
+      <a class="palette-row" href="docs/quickstart.html" data-palette-row><span>Ollama quickstart</span><span class="kbd">↵</span></a>
+      <a class="palette-row" href="contact.html" data-palette-row><span>Contact · email the builder</span><span class="kbd">↵</span></a>
+      <a class="palette-row" href="https://www.instagram.com/thiyxn_/" data-palette-row rel="noopener noreferrer"><span>Instagram @thiyxn_</span><span class="kbd">↗</span></a>
+      <div class="palette-group">Commands</div>
+      <a class="palette-row" href="docs/troubleshooting.html" data-palette-row><span>Doctor & troubleshooting</span><span class="kbd">↵</span></a>
+      <a class="palette-row" href="download.html" data-palette-row><span>Ollama install commands</span><span class="kbd">↵</span></a>
+      <div class="palette-group">Models</div>
+      <div class="palette-row" data-palette-row><span>calcite:q3 · Q3_K_M</span><span class="quant-badge" style="--quant-color:var(--q3)">q3</span></div>
+      <div class="palette-footer">↑↓ navigate · ↵ select · esc close</div>
+    </div>
+  </div>
+
+  <div class="toast" data-toast role="status" aria-live="polite">install line copied · paste it in Terminal</div>
+
+  <div class="download-status" data-download-status role="status" aria-live="polite"></div>
+
+  <div id="download-data" data-download-data="{&quot;delivery&quot;:&quot;versioned-installer&quot;,&quot;version&quot;:&quot;3.0.0&quot;,&quot;origin&quot;:&quot;https://calcite-ai.site&quot;,&quot;numCtx&quot;:4096,&quot;manifest&quot;:&quot;dist/manifest.json&quot;,&quot;quants&quot;:{&quot;q2&quot;:{&quot;ident&quot;:&quot;Q2_K&quot;,&quot;gb&quot;:&quot;4.16&quot;,&quot;file&quot;:&quot;calcite-11b-Q2_K.gguf&quot;,&quot;bytes&quot;:4163732160,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&amp;fileName=calcite-11b-Q2_K.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q2&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q2.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q2.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q2.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q2.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q2.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q2.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q2.sh&quot;,&quot;windowsSha256&quot;:&quot;368b93a3d9a6b8244652be5a08cebd233b13501a76d3c540065547ea76a8148a&quot;,&quot;posixSha256&quot;:&quot;9e161174adad93a3f135aa206dd81f1ea8c650150d811b14376af0a5fdb2286d&quot;},&quot;q3&quot;:{&quot;ident&quot;:&quot;Q3_K_M&quot;,&quot;gb&quot;:&quot;5.40&quot;,&quot;file&quot;:&quot;calcite-11b-Q3_K_M.gguf&quot;,&quot;bytes&quot;:5404336832,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&amp;fileName=calcite-11b-Q3_K_M.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q3&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q3.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q3.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q3.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q3.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q3.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q3.sh&quot;,&quot;windowsSha256&quot;:&quot;e2ae0abbd9620afa015032d822baac1588954c5b20c6fe3c223af8a6d26c82ea&quot;,&quot;posixSha256&quot;:&quot;4e348100225d9a5efa30d46f372c934c7a7cbc6dbf64a7f8b427d739dabb14e9&quot;},&quot;q4&quot;:{&quot;ident&quot;:&quot;Q4_K_M&quot;,&quot;gb&quot;:&quot;6.72&quot;,&quot;file&quot;:&quot;calcite-11b-Q4_K_M.gguf&quot;,&quot;bytes&quot;:6723322560,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q4_K_M.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q4&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q4.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q4.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q4.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q4.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q4.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q4.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q4.sh&quot;,&quot;windowsSha256&quot;:&quot;773c8ef6dce49f2a048fe257ff2f4efe32dc2dcbe69c4f76415f53e469cfbf0c&quot;,&quot;posixSha256&quot;:&quot;2575d82baa6d11128c9d1a0cacd0e4c594911882867b8ab1c45e470b087201fa&quot;},&quot;q5&quot;:{&quot;ident&quot;:&quot;Q5_K_M&quot;,&quot;gb&quot;:&quot;7.91&quot;,&quot;file&quot;:&quot;calcite-11b-Q5_K_M.gguf&quot;,&quot;bytes&quot;:7906247360,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q5_K_M.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q5&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q5.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q5.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q5.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q5.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q5.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q5.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q5.sh&quot;,&quot;windowsSha256&quot;:&quot;8b770868227026690ce473314330ad270ba7886b3191c5f4523f13b8aa8a69b5&quot;,&quot;posixSha256&quot;:&quot;a503f6c8366fd50cb7e39623073ebbd7368549bce8dce0aa2712ebe2b9ede8ac&quot;},&quot;q6&quot;:{&quot;ident&quot;:&quot;Q6_K&quot;,&quot;gb&quot;:&quot;9.16&quot;,&quot;file&quot;:&quot;calcite-11b-Q6_K.gguf&quot;,&quot;bytes&quot;:9163104960,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q6_K.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q6&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q6.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q6.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q6.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q6.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q6.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q6.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q6.sh&quot;,&quot;windowsSha256&quot;:&quot;a10e4bd65455fca56815cdddc8a327748dc639d7eeb2ac4de6f728355bdf56ff&quot;,&quot;posixSha256&quot;:&quot;ba668d153a05cf7b7e159268f58ae6fb4f7d529adb7965bfecf430d2a307f6a4&quot;},&quot;q8&quot;:{&quot;ident&quot;:&quot;Q8_0&quot;,&quot;gb&quot;:&quot;11.87&quot;,&quot;file&quot;:&quot;calcite-11b-Q8_0.gguf&quot;,&quot;bytes&quot;:11867693760,&quot;url&quot;:&quot;https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&amp;fileName=calcite-11b-Q8_0.gguf&quot;,&quot;local&quot;:false,&quot;tag&quot;:&quot;calcite:q8&quot;,&quot;windows&quot;:&quot;powershell -NoProfile -ExecutionPolicy Bypass -Command \&quot;[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile(&#x27;https://calcite-ai.site/install/install-windows-q8.ps1&#x27;,(Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q8.ps1&#x27;));&amp; (Join-Path ([IO.Path]::GetTempPath()) &#x27;calcite-install-q8.ps1&#x27;)\&quot;&quot;,&quot;posix&quot;:&quot;u=&#x27;https://calcite-ai.site/install/install-posix-q8.sh&#x27;;o=\&quot;${TMPDIR:-/tmp}/calcite-install-q8.sh\&quot;;(command -v curl &gt;/dev/null 2&gt;&amp;1 &amp;&amp; curl -fsSL \&quot;$u\&quot; -o \&quot;$o\&quot; || wget -qO \&quot;$o\&quot; \&quot;$u\&quot;) &amp;&amp; sh \&quot;$o\&quot;&quot;,&quot;windowsInstaller&quot;:&quot;install/install-windows-q8.ps1&quot;,&quot;posixInstaller&quot;:&quot;install/install-posix-q8.sh&quot;,&quot;windowsSha256&quot;:&quot;dffd1e5d445f55326e9c56d613661c4269cf45a668601995911b4015f4c40080&quot;,&quot;posixSha256&quot;:&quot;e024140ac80f15a734c3da0e85ab360096e1b093ce9f7243ab8d28179c1d9710&quot;}}}" hidden></div>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

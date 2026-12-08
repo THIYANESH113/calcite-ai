@@ -1,0 +1,109 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify distribution
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Installer checksums
+        run: sha256sum -c SHA256SUMS
+
+      - name: Manifest matches the committed installers
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, sys
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "dist/manifest.json").read_text(encoding="utf-8"))
+          errors = []
+          for rel, meta in manifest["files"].items():
+              data = (root / rel).read_bytes()
+              if len(data) != meta["bytes"]:
+                  errors.append(f"{rel}: bytes {len(data)} != {meta['bytes']}")
+              digest = hashlib.sha256(data).hexdigest()
+              if digest != meta["sha256"]:
+                  errors.append(f"{rel}: sha256 {digest} != {meta['sha256']}")
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"manifest verified: {len(manifest['files'])} installers")
+          PY
+
+      - name: Manifest points at the canonical origin
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          manifest = json.loads(pathlib.Path("dist/manifest.json").read_text(encoding="utf-8"))
+          expected = "https://calcite-ai.site"
+          if manifest.get("origin") != expected:
+              sys.exit(f"origin {manifest.get('origin')!r} != {expected!r}")
+          print("origin OK:", expected)
+          PY
+
+      - name: No telemetry
+        run: |
+          set -e
+          if grep -rEil 'googletagmanager|google-analytics|facebook\.net|hotjar|mixpanel|segment\.com|doubleclick' --include='*.html' --include='*.js' .; then
+            echo "::error::third-party tracker found"
+            exit 1
+          fi
+          echo "no trackers"
+
+      - name: No client-side network calls
+        run: |
+          set -e
+          if grep -rEl 'fetch\(|XMLHttpRequest|navigator\.sendBeacon' --include='*.js' .; then
+            echo "::error::client network call found"
+            exit 1
+          fi
+          echo "no client network calls"
+
+      - name: No weights or secrets committed
+        run: |
+          set -e
+          if git ls-files | grep -Ei '\.(gguf|safetensors|pem|key|p12|pfx)$'; then
+            echo "::error::weight or key file committed"
+            exit 1
+          fi
+          if git ls-files | grep -Ei '(^|/)\.env($|\.)'; then
+            echo "::error::.env file committed"
+            exit 1
+          fi
+          echo "no weights or secrets"
+
+      - name: Internal links resolve
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          root = pathlib.Path(".")
+          bad = []
+          for page in root.glob("*.html"):
+              text = page.read_text(encoding="utf-8")
+              for link in re.findall(r'(?:href|src)="([^"]+)"', text):
+                  if link.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
+                      continue
+                  target = link.split("#", 1)[0].split("?", 1)[0]
+                  if not target:
+                      continue
+                  resolved = (page.parent / target).resolve()
+                  if not resolved.exists():
+                      bad.append(f"{page.name} -> {link}")
+          if bad:
+              print("\n".join(bad[:20]))
+              sys.exit(1)
+          print("all internal links resolve")
+          PY

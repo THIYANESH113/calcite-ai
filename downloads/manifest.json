@@ -1,0 +1,211 @@
+{
+  "schema": "calcite-distribution/3.0",
+  "version": "3.0.0",
+  "brand": "Calcite",
+  "runtime": "Ollama 0.40+",
+  "origin": "https://calcite-ai.site",
+  "delivery": "one pasted line downloads a versioned installer; the installer fetches the GGUF, verifies the exact byte count, and creates an Ollama model",
+  "num_ctx": 4096,
+  "bootstrap": {
+    "q2": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q2.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q2.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q2.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q2.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q2.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    },
+    "q3": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q3.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q3.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q3.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q3.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q3.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    },
+    "q4": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q4.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q4.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q4.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q4.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q4.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    },
+    "q5": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q5.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q5.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q5.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q5.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q5.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    },
+    "q6": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q6.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q6.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q6.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q6.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q6.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    },
+    "q8": {
+      "windows": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"[Net.ServicePointManager]::SecurityProtocol=[Net.SecurityProtocolType]::Tls12;(New-Object Net.WebClient).DownloadFile('https://calcite-ai.site/install/install-windows-q8.ps1',(Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q8.ps1'));& (Join-Path ([IO.Path]::GetTempPath()) 'calcite-install-q8.ps1')\"",
+      "posix": "u='https://calcite-ai.site/install/install-posix-q8.sh';o=\"${TMPDIR:-/tmp}/calcite-install-q8.sh\";(command -v curl >/dev/null 2>&1 && curl -fsSL \"$u\" -o \"$o\" || wget -qO \"$o\" \"$u\") && sh \"$o\""
+    }
+  },
+  "quants": [
+    {
+      "id": "q2",
+      "tag": "calcite:q2",
+      "ident": "Q2_K",
+      "file": "calcite-11b-Q2_K.gguf",
+      "bytes": 4163732160,
+      "dataset": "calcite-gguf-small",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&fileName=calcite-11b-Q2_K.gguf",
+      "installer": {
+        "windows": "install/install-windows-q2.ps1",
+        "posix": "install/install-posix-q2.sh"
+      }
+    },
+    {
+      "id": "q3",
+      "tag": "calcite:q3",
+      "ident": "Q3_K_M",
+      "file": "calcite-11b-Q3_K_M.gguf",
+      "bytes": 5404336832,
+      "dataset": "calcite-gguf-small",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf-small?datasetVersionNumber=1&fileName=calcite-11b-Q3_K_M.gguf",
+      "installer": {
+        "windows": "install/install-windows-q3.ps1",
+        "posix": "install/install-posix-q3.sh"
+      }
+    },
+    {
+      "id": "q4",
+      "tag": "calcite:q4",
+      "ident": "Q4_K_M",
+      "file": "calcite-11b-Q4_K_M.gguf",
+      "bytes": 6723322560,
+      "dataset": "calcite-gguf",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&fileName=calcite-11b-Q4_K_M.gguf",
+      "installer": {
+        "windows": "install/install-windows-q4.ps1",
+        "posix": "install/install-posix-q4.sh"
+      }
+    },
+    {
+      "id": "q5",
+      "tag": "calcite:q5",
+      "ident": "Q5_K_M",
+      "file": "calcite-11b-Q5_K_M.gguf",
+      "bytes": 7906247360,
+      "dataset": "calcite-gguf",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&fileName=calcite-11b-Q5_K_M.gguf",
+      "installer": {
+        "windows": "install/install-windows-q5.ps1",
+        "posix": "install/install-posix-q5.sh"
+      }
+    },
+    {
+      "id": "q6",
+      "tag": "calcite:q6",
+      "ident": "Q6_K",
+      "file": "calcite-11b-Q6_K.gguf",
+      "bytes": 9163104960,
+      "dataset": "calcite-gguf",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&fileName=calcite-11b-Q6_K.gguf",
+      "installer": {
+        "windows": "install/install-windows-q6.ps1",
+        "posix": "install/install-posix-q6.sh"
+      }
+    },
+    {
+      "id": "q8",
+      "tag": "calcite:q8",
+      "ident": "Q8_0",
+      "file": "calcite-11b-Q8_0.gguf",
+      "bytes": 11867693760,
+      "dataset": "calcite-gguf",
+      "url": "https://www.kaggle.com/api/v1/datasets/download/eveningsilverfoxesf/calcite-gguf?datasetVersionNumber=2&fileName=calcite-11b-Q8_0.gguf",
+      "installer": {
+        "windows": "install/install-windows-q8.ps1",
+        "posix": "install/install-posix-q8.sh"
+      }
+    }
+  ],
+  "files": {
+    "install/install-windows-q2.ps1": {
+      "platform": "windows",
+      "quant": "q2",
+      "tag": "calcite:q2",
+      "bytes": 7185,
+      "sha256": "368b93a3d9a6b8244652be5a08cebd233b13501a76d3c540065547ea76a8148a"
+    },
+    "install/install-posix-q2.sh": {
+      "platform": "posix",
+      "quant": "q2",
+      "tag": "calcite:q2",
+      "bytes": 4412,
+      "sha256": "9e161174adad93a3f135aa206dd81f1ea8c650150d811b14376af0a5fdb2286d"
+    },
+    "install/install-windows-q3.ps1": {
+      "platform": "windows",
+      "quant": "q3",
+      "tag": "calcite:q3",
+      "bytes": 7193,
+      "sha256": "e2ae0abbd9620afa015032d822baac1588954c5b20c6fe3c223af8a6d26c82ea"
+    },
+    "install/install-posix-q3.sh": {
+      "platform": "posix",
+      "quant": "q3",
+      "tag": "calcite:q3",
+      "bytes": 4420,
+      "sha256": "4e348100225d9a5efa30d46f372c934c7a7cbc6dbf64a7f8b427d739dabb14e9"
+    },
+    "install/install-windows-q4.ps1": {
+      "platform": "windows",
+      "quant": "q4",
+      "tag": "calcite:q4",
+      "bytes": 7187,
+      "sha256": "773c8ef6dce49f2a048fe257ff2f4efe32dc2dcbe69c4f76415f53e469cfbf0c"
+    },
+    "install/install-posix-q4.sh": {
+      "platform": "posix",
+      "quant": "q4",
+      "tag": "calcite:q4",
+      "bytes": 4414,
+      "sha256": "2575d82baa6d11128c9d1a0cacd0e4c594911882867b8ab1c45e470b087201fa"
+    },
+    "install/install-windows-q5.ps1": {
+      "platform": "windows",
+      "quant": "q5",
+      "tag": "calcite:q5",
+      "bytes": 7187,
+      "sha256": "8b770868227026690ce473314330ad270ba7886b3191c5f4523f13b8aa8a69b5"
+    },
+    "install/install-posix-q5.sh": {
+      "platform": "posix",
+      "quant": "q5",
+      "tag": "calcite:q5",
+      "bytes": 4414,
+      "sha256": "a503f6c8366fd50cb7e39623073ebbd7368549bce8dce0aa2712ebe2b9ede8ac"
+    },
+    "install/install-windows-q6.ps1": {
+      "platform": "windows",
+      "quant": "q6",
+      "tag": "calcite:q6",
+      "bytes": 7179,
+      "sha256": "a10e4bd65455fca56815cdddc8a327748dc639d7eeb2ac4de6f728355bdf56ff"
+    },
+    "install/install-posix-q6.sh": {
+      "platform": "posix",
+      "quant": "q6",
+      "tag": "calcite:q6",
+      "bytes": 4406,
+      "sha256": "ba668d153a05cf7b7e159268f58ae6fb4f7d529adb7965bfecf430d2a307f6a4"
+    },
+    "install/install-windows-q8.ps1": {
+      "platform": "windows",
+      "quant": "q8",
+      "tag": "calcite:q8",
+      "bytes": 7180,
+      "sha256": "dffd1e5d445f55326e9c56d613661c4269cf45a668601995911b4015f4c40080"
+    },
+    "install/install-posix-q8.sh": {
+      "platform": "posix",
+      "quant": "q8",
+      "tag": "calcite:q8",
+      "bytes": 4407,
+      "sha256": "e024140ac80f15a734c3da0e85ab360096e1b093ce9f7243ab8d28179c1d9710"
+    }
+  },
+  "integrity": {
+    "algorithm": "sha256",
+    "gguf": "exact byte count verified before ollama create",
+    "installers": "sha256 recorded in this manifest"
+  },
+  "licenses": {
+    "site_and_installers": "MIT",
+    "base_model": "Apache-2.0",
+    "runtime": "Ollama is a separate MIT-licensed project and is not bundled"
+  }
+}

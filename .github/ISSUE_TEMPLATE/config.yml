@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: mailto:nandakummaethiyanesh@gmail.com?subject=Calcite%20security
+    about: Do not report unpatched vulnerabilities in a public issue.
+  - name: Documentation
+    url: https://calcite-ai.site/docs.html
+    about: Quickstart, quants, troubleshooting and uninstall guides.
+  - name: Install manifest
+    url: https://calcite-ai.site/dist/manifest.json
+    about: Machine-readable URLs, byte counts and SHA-256 values.
