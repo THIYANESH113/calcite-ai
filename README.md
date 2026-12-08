@@ -14,7 +14,8 @@ telemetry or cloud inference.
 
 <p>
   <a href="https://calcite-ai.site"><img alt="Website" src="https://img.shields.io/badge/website-calcite--ai.site-0d9488?style=flat-square"></a>
-  <img alt="Release" src="https://img.shields.io/badge/release-v3.0.0-0d9488?style=flat-square">
+  <a href="https://github.com/THIYANESH113/calcite-ai/releases"><img alt="Release" src="https://img.shields.io/github/v/release/THIYANESH113/calcite-ai?style=flat-square&color=0d9488"></a>
+  <a href="https://github.com/THIYANESH113/calcite-ai/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/THIYANESH113/calcite-ai?style=flat-square&color=0d9488"></a>
   <img alt="License" src="https://img.shields.io/badge/license-MIT%20%2B%20Apache--2.0-blue?style=flat-square">
   <img alt="Runtime" src="https://img.shields.io/badge/runtime-Ollama%200.40%2B-black?style=flat-square">
   <img alt="Platforms" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux-444?style=flat-square">
