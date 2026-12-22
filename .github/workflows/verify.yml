@@ -43,6 +43,11 @@ jobs:
           print(f"manifest verified: {len(manifest['files'])} installers")
           PY
 
+      - name: Rust distribution verifier
+        run: |
+          cargo test --locked --manifest-path tools/calcite-verify/Cargo.toml
+          cargo run --locked --release --manifest-path tools/calcite-verify/Cargo.toml -- check --root .
+
       - name: Manifest points at the canonical origin
         run: |
           python3 - <<'PY'

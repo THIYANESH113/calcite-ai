@@ -15,3 +15,11 @@ install/** text eol=lf
 
 # Documentation renders better without hard wrapping.
 *.md text eol=lf
+
+# The static site is published content and the installers are generated from the
+# distribution build. Keep both out of GitHub's source-language breakdown so
+# the Rust verifier in tools/calcite-verify is reported as the code language.
+*.html linguist-documentation
+assets/css/** linguist-documentation
+assets/js/** linguist-documentation
+install/** linguist-generated

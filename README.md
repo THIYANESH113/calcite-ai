@@ -210,10 +210,23 @@ This repository is the **public distribution**: the site that serves
 | `LICENSE` | MIT license for the site, docs and installers |
 | `LICENSE-APACHE` | Apache-2.0 license for the modified model weights |
 | `NOTICE` | Required third-party attribution |
+| `tools/calcite-verify/` | Rust verifier for manifest mirrors, installer checksums and GGUF headers |
 | `.github/` | Issue forms, PR template, release workflow |
 
 The model build kit (training, merge and quantization scripts) is maintained
 separately and is not required to run Calcite.
+
+### Verify the distribution offline
+
+`tools/calcite-verify` is a small Rust CLI that checks both manifest copies,
+every installer's byte count and SHA-256 against `dist/manifest.json` and
+`SHA256SUMS`, and a local GGUF's exact byte count and header before you
+register it:
+
+```sh
+cargo run --locked --release --manifest-path tools/calcite-verify/Cargo.toml -- check
+cargo run --locked --release --manifest-path tools/calcite-verify/Cargo.toml -- gguf q3 /path/to/calcite-11b-Q3_K_M.gguf
+```
 
 ---
 

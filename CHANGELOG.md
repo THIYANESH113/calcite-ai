@@ -7,6 +7,8 @@ Small changes. Stated plainly.
 - Public repository launched at <https://github.com/THIYANESH113/calcite-ai>.
 - The site now links the live repository from the nav, footer and community page.
 - Added release packaging, installer checksum verification and issue forms.
+- Added `tools/calcite-verify`, a Rust CLI that verifies the manifest mirrors,
+  installer byte counts and SHA-256 digests, `SHA256SUMS`, and GGUF headers.
 
 ## v3.0.0 — 2026-12-05
 

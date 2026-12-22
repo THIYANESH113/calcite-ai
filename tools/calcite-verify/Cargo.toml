@@ -1,0 +1,16 @@
+[package]
+name = "calcite-verify"
+version = "3.0.0"
+edition = "2021"
+description = "Verify Calcite distribution manifests, installer checksums and GGUF headers"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "calcite-verify"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"

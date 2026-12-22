@@ -17,3 +17,6 @@ _site/
 # Editor state
 .vscode/
 .idea/
+
+# Rust build output
+target/
